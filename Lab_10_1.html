@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список дел - jQuery задание</title>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <style>
+        :root {
+            --blue-light: #3498db;
+            --blue-dark: #2980b9;
+            --red: #e74c3c;
+            --black: #2c3e50;
+            --white: #ecf0f1;
+            --gray: #bdc3c7;
+        }
+        
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--black);
+            margin: 0;
+            padding: 20px;
+            color: var(--white);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(44, 62, 80, 0.9);
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border: 1px solid var(--blue-light);
+        }
+        
+        h1 {
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--blue-light);
+        }
+        
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+        
+        li {
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        li:before {
+            content: "✓";
+            margin-right: 12px;
+            font-weight: bold;
+            color: #27ae60;
+        }
+        
+        .button-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        button {
+            background-color: var(--blue-light);
+            color: var(--white);
+            border: none;
+            padding: 14px 28px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(52, 152, 219, 0.3);
+        }
+        
+        button:hover {
+            background-color: var(--blue-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(52, 152, 219, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        button:disabled {
+            background-color: var(--gray);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="pageTitle">Мой список дел</h1>
+        
+        <div class="button-container">
+            <button id="actionButton">Выполнить задания</button>
+        </div>
+        
+        <ul id="todoList">
+            <li>Подготовить отчет</li>
+            <li>Сходить в магазин</li>
+            <li>Позвонить клиенту</li>
+            <li>Прочитать книгу</li>
+            <li>Сделать зарядку</li>
+        </ul>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Обработчик нажатия на кнопку
+            $('#actionButton').click(function() {
+                // 1. Изменяем текст заголовка страницы
+                $('#pageTitle').text('Мой список дел');
+                
+                // 2. Покрасить все четные элементы списка в серый цвет, а нечетные — в белый
+                $('#todoList li:even').css({
+                    'background-color': '#ecf0f1', // var(--white)
+                    'color': '#2c3e50' // var(--black)
+                });
+                
+                $('#todoList li:odd').css({
+                    'background-color': '#bdc3c7', // var(--gray)
+                    'color': '#2c3e50' // var(--black)
+                });
+                
+                // 3. Добавить в конец списка новый пункт «Изучить jQuery»
+                const newItem = $('<li>', {
+                    text: 'Изучить jQuery'
+                });
+                
+                $('#todoList').append(newItem);
+                
+                // После добавления нового элемента применяем цвета ко всем элементам
+                setTimeout(function() {
+                    $('#todoList li:even').css({
+                        'background-color': '#ecf0f1',
+                        'color': '#2c3e50'
+                    });
+                    
+                    $('#todoList li:odd').css({
+                        'background-color': '#bdc3c7',
+                        'color': '#2c3e50'
+                    });
+                }, 10);
+                
+                // Меняем текст кнопки после первого нажатия
+                $(this).text('Задания выполнены!');
+                
+                // Делаем кнопку неактивной после выполнения
+                $(this).prop('disabled', true);
+                $(this).css('background-color', '#bdc3c7');
+            });
+        });
+    </script>
+</body>
+</html>
